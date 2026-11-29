@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#e1d3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Kado Spesial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<canvas id="touchfx"></canvas>
+<div id="musicPanel" aria-label="Pengaturan musik">
+  <button id="musicPanelToggle" type="button" aria-expanded="false" aria-controls="musicControls">
+    <span>♫ MUSIK</span><span class="music-arrow" aria-hidden="true">⌄</span>
+  </button>
+  <div id="musicControls">
+    <label for="musicSelect">PILIH LAGU</label>
+    <select id="musicSelect" aria-label="Pilih lagu"></select>
+    <button id="mute" class="pbtn" type="button" aria-label="Matikan musik">♪ MATIKAN MUSIK</button>
+  </div>
+</div>
+<div id="flash"></div>
+
+<!-- ==================== 1. SCREEN: SANDI ==================== -->
+<section class="screen" id="s-pass">
+  <div class="bgl stars"></div>
+  <div class="vc">
+    <div class="pass-header">
+      <h1 class="t ptitle" id="passTitle">KADO PIXEL</h1>
+      <div class="psub">Ada kejutan spesial menunggumu! ✨</div>
+    </div>
+    
+    <div class="giftwrap" id="giftwrap">
+      <canvas id="gLid" class="px" width="40" height="14"></canvas>
+      <canvas id="gBody" class="px" width="40" height="24"></canvas>
+      <canvas id="gLock" class="px" width="12" height="14"></canvas>
+    </div>
+
+    <div class="pbox passbox">
+      <div id="passHint">Masukkan kata sandi kado</div>
+      <div class="input-row">
+        <input id="passIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="KATA SANDI...">
+        <button class="pbtn" id="passBtn">BUKA KADO 🎁</button>
+      </div>
+      <div class="err" id="passErr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. SCREEN: MENU ==================== -->
+<section class="screen" id="s-menu">
+  <div class="menu-head">
+    <div class="t mtitle" id="menuTitle">PILIH KADOMU</div>
+    <div class="msub" id="menuSub">Buka ketiganya untuk membuka rahasia</div>
+  </div>
+  
+  <div class="cards" id="cards"></div>
+  
+  <div class="chestwrap" id="chestwrap">
+    <canvas id="chest" class="px" width="40" height="32"></canvas>
+    <div class="t" id="chestLbl">RAHASIA 0/3</div>
+  </div>
+</section>
+
+<!-- ==================== 3. SCENES INTERAKTIF ==================== -->
+<section class="screen scene" id="s-gerbera"></section>
+<section class="screen scene" id="s-slytherin"></section>
+<section class="screen scene" id="s-kucing"></section>
+<section class="screen scene" id="s-secret"></section>
+
+<!-- ==================== 4. MODAL SURAT RAHASIA ==================== -->
+<div id="letter">
+  <div class="paper" id="paper">
+    <div class="t ltitle" id="lTitle">SURAT SPESIAL</div>
+    <div id="lText"></div>
+    <div class="sign" id="lSign"></div>
+    <button class="pbtn" id="lClose">TUTUP SURAT ✕</button>
+  </div>
+</div>
+
+<audio id="bgm" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
